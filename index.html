@@ -90,7 +90,7 @@
                 GT4 DEEP FOREST TELEMETRY
               </h1>
               <span class="px-2 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider rounded-md bg-sky-500/15 text-sky-400 border border-sky-500/30">
-                10 Categorías Stock / Mod
+                15 Categorías Stock / Mod / Race
               </span>
             </div>
             <p class="text-xs sm:text-sm text-gray-400 mt-0.5">
@@ -189,7 +189,7 @@
           <span id="kpi-total-stock-target" class="text-xs font-mono text-gray-400">autos probados</span>
         </div>
         <div id="kpi-cars-split" class="mt-1.5 text-xs text-gray-400">
-          Stock: <strong class="text-sky-400 font-mono">163</strong> &bull; Mod: <strong class="text-fuchsia-400 font-mono">72</strong>
+          Stock: <strong class="text-sky-400 font-mono">163</strong> &bull; Mod: <strong class="text-fuchsia-400 font-mono">72</strong> &bull; Race: <strong class="text-amber-400 font-mono">0</strong>
         </div>
         <div id="kpi-active-cat-progress" class="mt-1 text-xs text-gray-400">
           Vista actual: <span class="font-mono text-gray-200">4 / 216</span>
@@ -260,19 +260,22 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Selector Dual de Categoría y Preparación</span>
-          <p class="text-xs text-gray-500 mt-0.5">Combina los 5 intervalos de potencia (incluyendo Sub-100 Stock) con variantes Stock y Mod</p>
+          <p class="text-xs text-gray-500 mt-0.5">Combina los 5 intervalos de potencia con variantes Stock, Mod y Race (Carreras)</p>
         </div>
 
         <!-- Spec Variant Pills -->
         <div class="flex flex-wrap items-center gap-1.5 bg-[#0b0f17] p-1.5 rounded-xl border border-[#1f2937]" id="spec-variant-pills">
           <button data-spec="ALL" onclick="selectSpecVariant('ALL')" class="spec-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">
-            Ambos (Stock + Mod)
+            Todos (Stock + Mod + Race)
           </button>
           <button data-spec="Stock" onclick="selectSpecVariant('Stock')" class="spec-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">
             Stock (De Serie)
           </button>
           <button data-spec="Mod" onclick="selectSpecVariant('Mod')" class="spec-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">
             Mod (Modificados)
+          </button>
+          <button data-spec="Race" onclick="selectSpecVariant('Race')" class="spec-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">
+            Race (Carreras)
           </button>
         </div>
       </div>
@@ -323,17 +326,17 @@
 
         <!-- Intervalo de Potencia -->
         <div class="lg:col-span-3">
-          <label for="input-bracket" class="block text-xs font-semibold text-gray-300 mb-1">Intervalo CV *</label>
+        <!-- Variante Stock vs Mod vs Race -->
+        <div class="lg:col-span-2">
+          <label for="input-spec" class="block text-xs font-semibold text-gray-300 mb-1">Variante *</label>
           <select
-            id="input-bracket"
-            onchange="updateLivePreview()"
-            class="w-full bg-[#0b0f17] border border-[#1f2937] focus:border-sky-500 focus:ring-1 focus:ring-sky-500 rounded-lg px-3 py-2.5 text-sm font-semibold text-white outline-none transition"
+            id="input-spec"
+            onchange="onFormSpecChange()"
+            class="w-full bg-[#0b0f17] border border-[#1f2937] focus:border-sky-500 focus:ring-1 focus:ring-sky-500 rounded-lg px-3 py-2.5 text-sm font-bold text-sky-400 outline-none transition"
           >
-            <option value="sub-100">Sub-100 CV</option>
-            <option value="100-200">100–200 CV</option>
-            <option value="201-300" selected>201–300 CV</option>
-            <option value="301-400">301–400 CV</option>
-            <option value="400-plus">+400 CV</option>
+            <option value="Stock">Stock (De Serie)</option>
+            <option value="Mod">Mod (Modificado)</option>
+            <option value="Race">Race (Carreras)</option>
           </select>
         </div>
 
@@ -526,13 +529,13 @@
       </div>
     </section>
 
-    <!-- Visual Analytics Panel (SVG Charts + Stock vs Mod Comparison) -->
+    <!-- Visual Analytics Panel (SVG Charts + Stock vs Mod vs Race Comparison) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-7 bg-[#131a26] border border-[#1f2937] rounded-xl p-4 sm:p-5 shadow-lg flex flex-col">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div>
             <h3 class="text-sm sm:text-base font-bold text-white">Eficiencia Física: Tiempo vs. Relación Peso/Potencia (kg/CV)</h3>
-            <p class="text-xs text-gray-400">Círculo sólido = Stock &bull; Rombo con borde = Mod (Modificado)</p>
+            <p class="text-xs text-gray-400">Círculo = Stock &bull; Rombo = Mod &bull; Triángulo = Race</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-mono">
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>MR</span>
@@ -551,11 +554,11 @@
 
       <div class="lg:col-span-5 bg-[#131a26] border border-[#1f2937] rounded-xl p-4 sm:p-5 shadow-lg flex flex-col justify-between space-y-5">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-white">Comparativa Stock vs. Mod &amp; Tracción</h3>
+          <h3 class="text-sm sm:text-base font-bold text-white">Comparativa Stock / Mod / Race &amp; Tracción</h3>
           <p class="text-xs text-gray-400">Ritmo medio, tasa de clasificación y rendimiento por eje motriz</p>
         </div>
 
-        <div id="spec-comparison-analytics" class="grid grid-cols-2 gap-3">
+        <div id="spec-comparison-analytics" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <!-- Rendered via JS -->
         </div>
 
@@ -568,7 +571,7 @@
   </main>
 
   <footer class="border-t border-[#1f2937] mt-10 py-6 text-center text-xs text-gray-500">
-    GT4 Deep Forest Telemetry &bull; 10 Categorías (Stock &amp; Mod) &bull; Modo Dual: Nube + Local Storage
+    GT4 Deep Forest Telemetry &bull; 15 Categorías (Stock, Mod &amp; Race) &bull; Modo Dual: Nube + Local Storage
   </footer>
 
   <script type="module">
@@ -770,14 +773,19 @@
       categoryMeta: {
         'sub-100_Stock':  { baselineCompleted: 0,   target: 72,   cutoffMs: 96000 },
         'sub-100_Mod':    { baselineCompleted: 72,  target: 72,   cutoffMs: 90000 },
+        'sub-100_Race':   { baselineCompleted: 0,   target: null, cutoffMs: 88000 },
         '100-200_Stock':  { baselineCompleted: 155, target: 159,  cutoffMs: 88000 },
         '100-200_Mod':    { baselineCompleted: 0,   target: null, cutoffMs: 83536 },
+        '100-200_Race':   { baselineCompleted: 0,   target: null, cutoffMs: 81000 },
         '201-300_Stock':  { baselineCompleted: 0,   target: 216,  cutoffMs: 85200 },
         '201-300_Mod':    { baselineCompleted: 0,   target: null, cutoffMs: 82455 },
+        '201-300_Race':   { baselineCompleted: 0,   target: null, cutoffMs: 78500 },
         '301-400_Stock':  { baselineCompleted: 0,   target: 111,  cutoffMs: 82455 },
         '301-400_Mod':    { baselineCompleted: 0,   target: null, cutoffMs: 80000 },
+        '301-400_Race':   { baselineCompleted: 0,   target: null, cutoffMs: 75000 },
         '400-plus_Stock': { baselineCompleted: 0,   target: 60,   cutoffMs: 80000 },
-        '400-plus_Mod':   { baselineCompleted: 0,   target: null, cutoffMs: 77500 }
+        '400-plus_Mod':   { baselineCompleted: 0,   target: null, cutoffMs: 77500 },
+        '400-plus_Race':  { baselineCompleted: 0,   target: null, cutoffMs: 70000 }
       },
       entries: [
         {
@@ -934,6 +942,16 @@
     // =========================================================================
     // 3. STATE PERSISTENCE (DUAL: LOCAL STORAGE + CLOUD)
     // =========================================================================
+    function mergeCategoryMeta(incomingMeta) {
+      const merged = structuredClone(DEFAULT_STATE.categoryMeta);
+      if (incomingMeta && typeof incomingMeta === 'object') {
+        Object.keys(incomingMeta).forEach(k => {
+          merged[k] = { ...(merged[k] || { baselineCompleted: 0, target: null, cutoffMs: null }), ...incomingMeta[k] };
+        });
+      }
+      return merged;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(LOCAL_STATE_KEY);
@@ -944,7 +962,7 @@
               activeBracketId: parsed.activeBracketId || '201-300',
               activeSpec: parsed.activeSpec || 'Stock',
               specsCatalog: parsed.specsCatalog || structuredClone(DEFAULT_STATE.specsCatalog),
-              categoryMeta: parsed.categoryMeta,
+              categoryMeta: mergeCategoryMeta(parsed.categoryMeta),
               entries: parsed.entries
             };
           }
@@ -970,7 +988,7 @@
         specsCatalog: remoteData.specsCatalog && typeof remoteData.specsCatalog === 'object'
           ? remoteData.specsCatalog
           : structuredClone(DEFAULT_STATE.specsCatalog),
-        categoryMeta: remoteData.categoryMeta || structuredClone(DEFAULT_STATE.categoryMeta),
+        categoryMeta: mergeCategoryMeta(remoteData.categoryMeta),
         entries: Array.isArray(remoteData.entries) ? remoteData.entries : []
       };
       try {
@@ -1273,9 +1291,9 @@
         if (tab.id === 'ALL') {
           recordedCount = state.entries.filter(e => state.activeSpec === 'ALL' || e.spec === state.activeSpec).length;
           BRACKETS.forEach(b => {
-            ['Stock', 'Mod'].forEach(sp => {
+            ['Stock', 'Mod', 'Race'].forEach(sp => {
               if (state.activeSpec !== 'ALL' && state.activeSpec !== sp) return;
-              const m = state.categoryMeta[getMetaKey(b.id, sp)];
+              const m = state.categoryMeta[getMetaKey(b.id, sp)] || { baselineCompleted: 0, target: null };
               const entriesInCat = state.entries.filter(e => e.bracketId === b.id && e.spec === sp).length;
               baselineSum += Math.max(m.baselineCompleted, entriesInCat);
               if (m.target === null) hasNullTarget = true;
@@ -1283,9 +1301,9 @@
             });
           });
         } else {
-          ['Stock', 'Mod'].forEach(sp => {
+          ['Stock', 'Mod', 'Race'].forEach(sp => {
             if (state.activeSpec !== 'ALL' && state.activeSpec !== sp) return;
-            const m = state.categoryMeta[getMetaKey(tab.id, sp)];
+            const m = state.categoryMeta[getMetaKey(tab.id, sp)] || { baselineCompleted: 0, target: null };
             const entriesInCat = state.entries.filter(e => e.bracketId === tab.id && e.spec === sp).length;
             recordedCount += entriesInCat;
             baselineSum += Math.max(m.baselineCompleted, entriesInCat);
@@ -1325,37 +1343,42 @@
     function renderKPIs() {
       let totalStock = 0;
       let totalMod = 0;
+      let totalRace = 0;
       let totalTarget = 0;
 
       BRACKETS.forEach(b => {
         const stockEntries = state.entries.filter(e => e.bracketId === b.id && e.spec === 'Stock').length;
         const modEntries = state.entries.filter(e => e.bracketId === b.id && e.spec === 'Mod').length;
-        const stockMeta = state.categoryMeta[getMetaKey(b.id, 'Stock')];
-        const modMeta = state.categoryMeta[getMetaKey(b.id, 'Mod')];
+        const raceEntries = state.entries.filter(e => e.bracketId === b.id && e.spec === 'Race').length;
+        const stockMeta = state.categoryMeta[getMetaKey(b.id, 'Stock')] || { baselineCompleted: 0, target: null };
+        const modMeta = state.categoryMeta[getMetaKey(b.id, 'Mod')] || { baselineCompleted: 0, target: null };
+        const raceMeta = state.categoryMeta[getMetaKey(b.id, 'Race')] || { baselineCompleted: 0, target: null };
 
         totalStock += Math.max(stockMeta.baselineCompleted, stockEntries);
         totalMod += Math.max(modMeta.baselineCompleted, modEntries);
+        totalRace += Math.max(raceMeta.baselineCompleted, raceEntries);
         if (stockMeta.target) totalTarget += stockMeta.target;
         if (modMeta.target) totalTarget += modMeta.target;
+        if (raceMeta.target) totalTarget += raceMeta.target;
       });
 
-      const grandTotal = totalStock + totalMod;
+      const grandTotal = totalStock + totalMod + totalRace;
       const globalProgressEl = document.getElementById('global-progress-text');
       if (globalProgressEl) globalProgressEl.textContent = `${grandTotal} / ${totalTarget}`;
 
       document.getElementById('kpi-total-cars').textContent = grandTotal;
       document.getElementById('kpi-cars-split').innerHTML =
-        `Stock: <strong class="text-sky-400 font-mono">${totalStock}</strong> &bull; Mod: <strong class="text-fuchsia-400 font-mono">${totalMod}</strong>`;
+        `Stock: <strong class="text-sky-400 font-mono">${totalStock}</strong> &bull; Mod: <strong class="text-fuchsia-400 font-mono">${totalMod}</strong> &bull; Race: <strong class="text-amber-400 font-mono">${totalRace}</strong>`;
 
       let activeEval = 0;
       let activeTgt = 0;
       let activeHasNull = false;
       const bracketsToSum = state.activeBracketId === 'ALL' ? BRACKETS.map(b => b.id) : [state.activeBracketId];
-      const specsToSum = state.activeSpec === 'ALL' ? ['Stock', 'Mod'] : [state.activeSpec];
+      const specsToSum = state.activeSpec === 'ALL' ? ['Stock', 'Mod', 'Race'] : [state.activeSpec];
 
       bracketsToSum.forEach(bid => {
         specsToSum.forEach(sp => {
-          const m = state.categoryMeta[getMetaKey(bid, sp)];
+          const m = state.categoryMeta[getMetaKey(bid, sp)] || { baselineCompleted: 0, target: null };
           const c = state.entries.filter(e => e.bracketId === bid && e.spec === sp).length;
           activeEval += Math.max(m.baselineCompleted, c);
           if (m.target === null) activeHasNull = true;
@@ -1434,7 +1457,7 @@
       if (!tbody) return;
 
       const bLabel = state.activeBracketId === 'ALL' ? 'Todas las Categorías' : getBracketName(state.activeBracketId);
-      const sLabel = state.activeSpec === 'ALL' ? 'Stock + Mod' : state.activeSpec;
+      const sLabel = state.activeSpec === 'ALL' ? 'Stock + Mod + Race' : state.activeSpec;
       if (titleEl) {
         titleEl.innerHTML = `Tabla Oficial de Telemetría &mdash; ${bLabel} (${sLabel})`;
       }
@@ -1471,6 +1494,8 @@
 
         const specBadge = entry.spec === 'Mod'
           ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-fuchsia-500/15 text-fuchsia-400 border border-fuchsia-500/30">MOD</span>'
+          : entry.spec === 'Race'
+          ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">RACE</span>'
           : '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">STOCK</span>';
 
         return `
@@ -1596,6 +1621,18 @@
             />
           `;
         }
+        if (e.spec === 'Race') {
+          const pts = `${cx},${cy - 7} ${cx + 6.5},${cy + 5.5} ${cx - 6.5},${cy + 5.5}`;
+          return `
+            <polygon
+              points="${pts}"
+              fill="${color}" fill-opacity="0.95" stroke="#ffffff" stroke-width="1.2"
+              class="cursor-pointer"
+              onmouseenter="showScatterTip(event, ${idx})"
+              onmouseleave="hideScatterTip()"
+            />
+          `;
+        }
         return `
           <circle
             cx="${cx}" cy="${cy}" r="6"
@@ -1648,6 +1685,7 @@
 
       const stockList = entries.filter(e => e.spec === 'Stock');
       const modList = entries.filter(e => e.spec === 'Mod');
+      const raceList = entries.filter(e => e.spec === 'Race');
 
       const avgTime = list => list.length
         ? formatMsToTime(list.reduce((s, e) => s + e.timeMs, 0) / list.length)
@@ -1657,21 +1695,29 @@
         : '--:--.---';
 
       specBox.innerHTML = `
-        <div class="bg-[#0b0f17] border border-sky-500/25 rounded-xl p-3">
+        <div class="bg-[#0b0f17] border border-sky-500/25 rounded-xl p-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono font-bold text-sky-400">STOCK (${stockList.length})</span>
-            <span class="text-[10px] text-gray-500">De Serie</span>
+            <span class="text-[10px] text-gray-500">Serie</span>
           </div>
-          <div class="mt-1.5 text-sm font-mono font-bold text-white">Mejor: ${bestTime(stockList)}</div>
-          <div class="text-[11px] font-mono text-gray-400">Media: ${avgTime(stockList)}</div>
+          <div class="mt-1.5 text-xs font-mono font-bold text-white">Mejor: ${bestTime(stockList)}</div>
+          <div class="text-[10px] font-mono text-gray-400">Media: ${avgTime(stockList)}</div>
         </div>
-        <div class="bg-[#0b0f17] border border-fuchsia-500/25 rounded-xl p-3">
+        <div class="bg-[#0b0f17] border border-fuchsia-500/25 rounded-xl p-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono font-bold text-fuchsia-400">MOD (${modList.length})</span>
-            <span class="text-[10px] text-gray-500">Preparados</span>
+            <span class="text-[10px] text-gray-500">Prep.</span>
           </div>
-          <div class="mt-1.5 text-sm font-mono font-bold text-white">Mejor: ${bestTime(modList)}</div>
-          <div class="text-[11px] font-mono text-gray-400">Media: ${avgTime(modList)}</div>
+          <div class="mt-1.5 text-xs font-mono font-bold text-white">Mejor: ${bestTime(modList)}</div>
+          <div class="text-[10px] font-mono text-gray-400">Media: ${avgTime(modList)}</div>
+        </div>
+        <div class="bg-[#0b0f17] border border-amber-500/25 rounded-xl p-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono font-bold text-amber-400">RACE (${raceList.length})</span>
+            <span class="text-[10px] text-gray-500">Comp.</span>
+          </div>
+          <div class="mt-1.5 text-xs font-mono font-bold text-white">Mejor: ${bestTime(raceList)}</div>
+          <div class="text-[10px] font-mono text-gray-400">Media: ${avgTime(raceList)}</div>
         </div>
       `;
 
@@ -1988,12 +2034,18 @@
         const rowHp = colModHp >= 0 ? parseNumberCell(row[colModHp]) : null;
         const rowDt = colDt >= 0 ? normalizeDrivetrain(row[colDt]) : null;
         const explicitVariantRaw = colVariante >= 0 ? (row[colVariante] || '').trim().toLowerCase() : '';
+        const rowTipoRaw = colTipo >= 0 ? (row[colTipo] || '').trim().toLowerCase() : '';
+        const catalogClassRaw = catalogSpec && catalogSpec.class ? catalogSpec.class.toLowerCase() : '';
 
         let spec = 'Stock';
-        if (explicitVariantRaw === 'mod' || explicitVariantRaw === 'modificado') {
+        if (explicitVariantRaw === 'race' || explicitVariantRaw === 'carreras' || explicitVariantRaw === 'competicion') {
+          spec = 'Race';
+        } else if (explicitVariantRaw === 'mod' || explicitVariantRaw === 'modificado') {
           spec = 'Mod';
         } else if (explicitVariantRaw === 'stock' || explicitVariantRaw === 'serie') {
           spec = 'Stock';
+        } else if (rowTipoRaw.includes('race') || catalogClassRaw.includes('race')) {
+          spec = 'Race';
         } else if (rowKg !== null || rowHp !== null) {
           spec = 'Mod';
         }
@@ -2276,10 +2328,12 @@
       const missingCount = rows.length - completeCount;
       const stockCount = rows.filter(r => r.spec === 'Stock').length;
       const modCount = rows.filter(r => r.spec === 'Mod').length;
+      const raceCount = rows.filter(r => r.spec === 'Race').length;
 
       const tableRowsHtml = rows.map((r, idx) => {
         const ratio = (r.power > 0 && r.weight > 0) ? (r.weight / r.power).toFixed(2) : '--';
         const rowBg = r.hasCompleteSpecs ? 'hover:bg-[#192232]/60' : 'bg-amber-950/20 hover:bg-amber-950/30';
+        const specColorClass = r.spec === 'Mod' ? 'text-fuchsia-400' : r.spec === 'Race' ? 'text-amber-400' : 'text-sky-400';
 
         return `
           <tr class="border-b border-[#1f2937]/70 text-xs ${rowBg}">
@@ -2290,9 +2344,10 @@
               </div>
             </td>
             <td class="py-2 px-2 text-center">
-              <select onchange="updatePreviewRowField(${idx}, 'spec', this.value)" class="bg-[#0b0f17] border border-[#1f2937] rounded px-1.5 py-1 text-[11px] font-mono font-bold ${r.spec === 'Mod' ? 'text-fuchsia-400' : 'text-sky-400'}">
+              <select onchange="updatePreviewRowField(${idx}, 'spec', this.value)" class="bg-[#0b0f17] border border-[#1f2937] rounded px-1.5 py-1 text-[11px] font-mono font-bold ${specColorClass}">
                 <option value="Stock" ${r.spec === 'Stock' ? 'selected' : ''}>Stock</option>
                 <option value="Mod" ${r.spec === 'Mod' ? 'selected' : ''}>Mod</option>
+                <option value="Race" ${r.spec === 'Race' ? 'selected' : ''}>Race</option>
               </select>
             </td>
             <td class="py-2 px-2 text-center">
@@ -2329,6 +2384,7 @@
               <span class="text-white font-bold">${rows.length} vueltas válidas</span>
               <span class="text-sky-400">Stock: ${stockCount}</span>
               <span class="text-fuchsia-400">Mod: ${modCount}</span>
+              <span class="text-amber-400">Race: ${raceCount}</span>
               <span class="text-emerald-400">Specs completas: ${completeCount}</span>
               ${missingCount > 0 ? `<span class="text-amber-400 font-bold">Sin Kg/CV: ${missingCount}</span>` : ''}
               ${detallesCount > 0 ? `<span class="text-indigo-300">+${detallesCount} en Detalles</span>` : ''}
@@ -2532,7 +2588,7 @@
 
     function applyCutoffEdit() {
       if (!isSpecificCategorySelected()) {
-        showToast('Selecciona un intervalo y una variante (Stock o Mod) para fijar su corte.', 'warning');
+        showToast('Selecciona un intervalo y una variante (Stock, Mod o Race) para fijar su corte.', 'warning');
         return;
       }
 
@@ -2564,21 +2620,28 @@
       const rowsHtml = BRACKETS.map(b => {
         const stockKey = getMetaKey(b.id, 'Stock');
         const modKey = getMetaKey(b.id, 'Mod');
-        const stockMeta = state.categoryMeta[stockKey];
-        const modMeta = state.categoryMeta[modKey];
+        const raceKey = getMetaKey(b.id, 'Race');
+        const stockMeta = state.categoryMeta[stockKey] || { baselineCompleted: 0, target: null };
+        const modMeta = state.categoryMeta[modKey] || { baselineCompleted: 0, target: null };
+        const raceMeta = state.categoryMeta[raceKey] || { baselineCompleted: 0, target: null };
 
         return `
-          <div class="grid grid-cols-12 gap-2 items-center py-2 border-b border-[#1f2937] text-xs">
-            <div class="col-span-4 font-bold text-white">${b.name}</div>
-            <div class="col-span-4 flex items-center gap-1.5">
+          <div class="grid grid-cols-12 gap-2 items-center py-2.5 border-b border-[#1f2937] text-xs">
+            <div class="col-span-3 font-bold text-white">${b.name}</div>
+            <div class="col-span-3 flex items-center gap-1">
               <span class="text-sky-400 font-mono text-[10px]">Stock:</span>
-              <input type="number" min="0" max="999" id="base-${stockKey}" value="${stockMeta.baselineCompleted}" class="w-16 bg-[#0b0f17] border border-[#1f2937] rounded px-2 py-1 font-mono text-white text-right" />
+              <input type="number" min="0" max="999" id="base-${stockKey}" value="${stockMeta.baselineCompleted}" class="w-14 bg-[#0b0f17] border border-[#1f2937] rounded px-1.5 py-1 font-mono text-white text-right" />
               <span class="text-gray-500 font-mono text-[10px]">/${stockMeta.target ?? '∞'}</span>
             </div>
-            <div class="col-span-4 flex items-center gap-1.5">
+            <div class="col-span-3 flex items-center gap-1">
               <span class="text-fuchsia-400 font-mono text-[10px]">Mod:</span>
-              <input type="number" min="0" max="999" id="base-${modKey}" value="${modMeta.baselineCompleted}" class="w-16 bg-[#0b0f17] border border-[#1f2937] rounded px-2 py-1 font-mono text-white text-right" />
+              <input type="number" min="0" max="999" id="base-${modKey}" value="${modMeta.baselineCompleted}" class="w-14 bg-[#0b0f17] border border-[#1f2937] rounded px-1.5 py-1 font-mono text-white text-right" />
               <span class="text-gray-500 font-mono text-[10px]">/${modMeta.target ?? '∞'}</span>
+            </div>
+            <div class="col-span-3 flex items-center gap-1">
+              <span class="text-amber-400 font-mono text-[10px]">Race:</span>
+              <input type="number" min="0" max="999" id="base-${raceKey}" value="${raceMeta.baselineCompleted}" class="w-14 bg-[#0b0f17] border border-[#1f2937] rounded px-1.5 py-1 font-mono text-white text-right" />
+              <span class="text-gray-500 font-mono text-[10px]">/${raceMeta.target ?? '∞'}</span>
             </div>
           </div>
         `;
@@ -2598,16 +2661,19 @@
             <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 text-white cursor-pointer">Guardar Contadores</button>
           </div>
         </form>
-      `);
+      `, 'max-w-2xl');
     }
 
     function saveBaselineModal(event) {
       event.preventDefault();
       BRACKETS.forEach(b => {
-        ['Stock', 'Mod'].forEach(spec => {
+        ['Stock', 'Mod', 'Race'].forEach(spec => {
           const key = getMetaKey(b.id, spec);
           const input = document.getElementById(`base-${key}`);
           if (input) {
+            if (!state.categoryMeta[key]) {
+              state.categoryMeta[key] = { baselineCompleted: 0, target: null, cutoffMs: null };
+            }
             state.categoryMeta[key].baselineCompleted = Math.max(0, parseInt(input.value || '0', 10) || 0);
           }
         });
@@ -2665,6 +2731,7 @@
               <select id="edit-spec" class="w-full bg-[#0b0f17] border border-[#1f2937] rounded-lg px-3 py-2 text-sm font-bold text-sky-400 outline-none focus:border-sky-500">
                 <option value="Stock" ${entry.spec === 'Stock' ? 'selected' : ''}>Stock (De Serie)</option>
                 <option value="Mod" ${entry.spec === 'Mod' ? 'selected' : ''}>Mod (Modificado)</option>
+                <option value="Race" ${entry.spec === 'Race' ? 'selected' : ''}>Race (Carreras)</option>
               </select>
             </div>
           </div>
